@@ -267,6 +267,44 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }}
 </style>
 """, unsafe_allow_html=True)
+st.markdown(
+    """
+    <style>
+    [data-testid="stAppViewContainer"],
+    [data-testid="stHeader"],
+    section[data-testid="stSidebar"] {
+        background-color: #0B1120 !important;
+        color: #F8FAFC !important;
+    }
+
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricLabel"],
+    label,
+    .stMarkdown p,
+    .stCaption {
+        color: #F8FAFC !important;
+    }
+
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="base-input"],
+    textarea,
+    input {
+        background-color: #111827 !important;
+        color: #F8FAFC !important;
+        border-color: #475569 !important;
+    }
+
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] svg {
+        color: #F8FAFC !important;
+        fill: #F8FAFC !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 metrics = service.get_system_metrics()
 reports = service.list_reports()
