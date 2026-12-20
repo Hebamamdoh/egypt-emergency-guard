@@ -300,6 +300,32 @@ st.markdown(
         color: #F8FAFC !important;
         fill: #F8FAFC !important;
     }
+    /* صناديق الأكواد والصيغ المنطقية */
+[data-testid="stCodeBlock"],
+[data-testid="stCodeBlock"] > div,
+[data-testid="stCodeBlock"] pre,
+code {
+    background-color: #0F172A !important;
+    color: #E2E8F0 !important;
+    border-color: #334155 !important;
+}
+
+/* الجداول والصفوف والحدود */
+[data-testid="stDataFrame"],
+[data-testid="stTable"] table,
+[data-testid="stTable"] th,
+[data-testid="stTable"] td {
+    background-color: #0B1120 !important;
+    color: #F8FAFC !important;
+    border-color: #334155 !important;
+}
+
+/* تمييز الحدود الفاصلة بلون أكاديمي هادئ */
+[data-testid="stCodeBlock"] {
+    border-inline-start: 4px solid #38BDF8 !important;
+    border-radius: 8px !important;
+}
+
     </style>
     """,
     unsafe_allow_html=True,
