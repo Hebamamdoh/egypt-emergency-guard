@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<style>body{margin:0;font-family:Cairo,sans-serif;color:#F8FAFC}button{width:100%;min-height:52px;border:2px solid #38BDF8;border-radius:10px;background:#0b2545;color:#fff;font:700 16px Cairo,sans-serif;cursor:pointer}button:focus-visible{outline:3px solid #f59e0b;outline-offset:-5px}p{margin:6px 0;font-size:14px}</style>
+<button id="b" type="button">📍 التقاط موقعي الآن</button><p id="o" role="status"></p>
+<script>
+const send=(type,d)=>parent.postMessage({isStreamlitMessage:true,type,...d},"*");
+send("streamlit:componentReady",{apiVersion:1});send("streamlit:setFrameHeight",{height:96});
+b.onclick=()=>{
+ if(!navigator.geolocation){o.textContent="المتصفح لا يدعم تحديد الموقع، استخدم الخريطة أو الإدخال اليدوي.";return}
+ o.textContent="جارٍ تحديد الموقع…";
+ navigator.geolocation.getCurrentPosition(p=>{const c=p.coords;o.textContent="تم التقاط الموقع (دقة ±"+Math.round(c.accuracy)+" م)";
+  send("streamlit:setComponentValue",{dataType:"json",value:{lat:c.latitude,lon:c.longitude,acc:Math.round(c.accuracy),ts:p.timestamp}})},
+  e=>{o.textContent="تعذر تحديد الموقع، اسمح بالإذن أو استخدم الخريطة. ("+e.message+")"},
+  {enableHighAccuracy:true,timeout:10000,maximumAge:0})};
+</script></html>
